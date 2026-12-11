@@ -13,11 +13,15 @@ export function isCloudConfigured(): boolean {
 
 function supabaseHeaders(extra?: Record<string, string>): Record<string, string> {
   const key = SUPABASE_KEY?.trim() ?? '';
-  return {
+  const headers: Record<string, string> = {
     apikey: key,
-    Authorization: `Bearer ${key}`,
     ...extra,
   };
+  // Modern sb_publishable_* keys are not JWTs; only attach Bearer for legacy JWT anon keys
+  if (key && !key.startsWith('sb_publishable_')) {
+    headers.Authorization = `Bearer ${key}`;
+  }
+  return headers;
 }
 
 export function normalizeSlug(raw: string): string {
