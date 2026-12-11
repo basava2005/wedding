@@ -1,0 +1,136 @@
+@import "tailwindcss";
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    overflow-x: hidden;
+  }
+}
+
+.font-display-royal {
+  font-family: 'Cinzel', Georgia, serif;
+}
+
+.font-display-serif {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+}
+
+.font-display-editorial {
+  font-family: 'Playfair Display', Georgia, serif;
+}
+
+.font-display-arabic {
+  font-family: 'Amiri', Georgia, serif;
+}
+
+.font-script {
+  font-family: 'Great Vibes', cursive;
+}
+
+/* Luxury Metallic Foil Clip Text */
+.text-gold-foil {
+  background: linear-gradient(135deg, #9d6b1f 0%, #e4c274 35%, #845410 68%, #d4a64a 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Heirloom Cotton Paper Card Elevation */
+.heirloom-card {
+  box-shadow:
+    0 22px 50px -22px rgba(38, 18, 6, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.5);
+}
+
+/* Subtle Cotton/Linen Paper Fiber Texture Overlay */
+.paper-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.045'/%3E%3C/svg%3E");
+}
+
+/* Royal Velvet Damask Diagonal Micro-Weave */
+.velvet-weave {
+  background-image: radial-gradient(rgba(234, 184, 90, 0.08) 1px, transparent 1px),
+    radial-gradient(rgba(234, 184, 90, 0.05) 1px, transparent 1px);
+  background-size: 26px 26px;
+  background-position: 0 0, 13px 13px;
+}
+
+/* Watercolor Edge Feathering — melts illustration directly into linen/parchment */
+.feather-mask {
+  -webkit-mask-image: radial-gradient(ellipse 84% 86% at 50% 48%, #000 62%, transparent 100%);
+  mask-image: radial-gradient(ellipse 84% 86% at 50% 48%, #000 62%, transparent 100%);
+}
+
+/* Soft Bottom Fade for Full-Bleed Scene Transitions */
+.bottom-fade-mask {
+  -webkit-mask-image: linear-gradient(180deg, #000 72%, transparent 100%);
+  mask-image: linear-gradient(180deg, #000 72%, transparent 100%);
+}
+
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes pulseRing {
+  0% {
+    transform: scale(0.95);
+    opacity: 0.55;
+  }
+  70% {
+    transform: scale(1.14);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.14);
+    opacity: 0;
+  }
+}
+
+@keyframes twinkle {
+  0%, 100% {
+    opacity: 0.2;
+    transform: scale(0.9);
+  }
+  50% {
+    opacity: 0.85;
+    transform: scale(1.15);
+  }
+}
+
+.animate-float-slow {
+  animation: floatSlow 6s ease-in-out infinite;
+}
+
+.animate-pulse-ring {
+  animation: pulseRing 2.6s cubic-bezier(0.24, 0, 0.38, 1) infinite;
+}
+
+.animate-twinkle {
+  animation: twinkle 3.6s ease-in-out infinite;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.perspective-1200 {
+  perspective: 1200px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
